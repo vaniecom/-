@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ラーメン屋</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<div id="fade"></div>
+
+<div class="background">
+
+    <img src="img/start_bg.png" class="bg">
+
+    <div class="overlay"></div>
+
+    <div class="center">
+
+        <h1 class="title">
+            ラーメン屋
+        </h1>
+
+        <button id="startBtn">
+            START
+        </button>
+
+    </div>
+
+</div>
+
+<script src="js/fade.js"></script>
+
+</body>
+</html>
+/* css/style.css */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    user-select:none;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+}
+
+.background{
+    position:relative;
+    width:100vw;
+    height:100vh;
+}
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:1;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:2;
+}
+
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:50px;
+    z-index:5;
+}
+
+.title{
+
+    color:white;
+    font-size:92px;
+    letter-spacing:10px;
+    text-shadow:
+    0 0 15px black,
+    0 0 30px black;
+
+}
+
+#startBtn{
+
+    width:320px;
+    height:90px;
+
+    font-size:42px;
+
+    color:white;
+
+    background:rgba(255,255,255,.05);
+
+    border:3px solid white;
+
+    cursor:pointer;
+
+    transition:
+    .25s;
+
+}
+
+#startBtn:hover{
+
+    background:white;
+
+    color:black;
+
+    transform:scale(1.05);
+
+}
+
+#startBtn:active{
+
+    transform:scale(.96);
+
+}
+
+#fade{
+
+    position:fixed;
+
+    inset:0;
+
+    background:black;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+}
+
+#fade.show{
+
+    animation:fadeOut 1.5s forwards;
+
+}
+
+@keyframes fadeOut{
+
+0%{
+
+opacity:0;
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ラーメン屋 - MENU</title>
+<link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+<div id="fade"></div>
+
+<div id="page">
+
+<header id="top">
+
+<div id="logo">
+ラーメン屋
+</div>
+
+<div id="moneyArea">
+約 <span id="price">0</span> 円
+</div>
+
+</header>
+
+<main>
+
+<aside id="history">
+
+<div class="title">
+注文履歴
+</div>
+
+<div id="historyBox">
+
+</div>
+
+</aside>
+
+<section id="foods">
+
+<div class="food" data-name="とんこつ" data-kcal="260" data-price="350">
+<img src="img/foods/tonkotsu.png">
+<p>とんこつ</p>
+</div>
+
+<div class="food" data-name="しょうゆ" data-kcal="180" data-price="250">
+<img src="img/foods/shoyu.png">
+<p>しょうゆ</p>
+</div>
+
+<div class="food" data-name="みそ" data-kcal="220" data-price="300">
+<img src="img/foods/miso.png">
+<p>みそ</p>
+</div>
+
+<div class="food" data-name="しお" data-kcal="160" data-price="250">
+<img src="img/foods/shio.png">
+<p>しお</p>
+</div>
+
+<div class="food" data-name="麺" data-kcal="300" data-price="200">
+<img src="img/foods/noodle.png">
+<p>麺</p>
+</div>
+
+<div class="food" data-name="チャーシュー" data-kcal="180" data-price="250">
+<img src="img/foods/chashu.png">
+<p>チャーシュー</p>
+</div>
+
+<div class="food" data-name="ネギ" data-kcal="10" data-price="60">
+<img src="img/foods/negi.png">
+<p>ネギ</p>
+</div>
+
+<div class="food" data-name="もやし" data-kcal="25" data-price="60">
+<img src="img/foods/moyashi.png">
+<p>もやし</p>
+</div>
+
+<div class="food" data-name="卵" data-kcal="90" data-price="120">
+<img src="img/foods/egg.png">
+<p>卵</p>
+</div>
+
+<div class="food" data-name="メンマ" data-kcal="30" data-price="100">
+<img src="img/foods/menma.png">
+<p>メンマ</p>
+</div>
+
+<div class="food" data-name="きくらげ" data-kcal="8" data-price="70">
+<img src="img/foods/kikurage.png">
+<p>きくらげ</p>
+</div>
+
+<div class="food" data-name="わかめ" data-kcal="15" data-price="80">
+<img src="img/foods/wakame.png">
+<p>わかめ</p>
+</div>
+
+<div class="food" data-name="ごま" data-kcal="40" data-price="40">
+<img src="img/foods/goma.png">
+<p>ごま</p>
+</div>
+
+<div class="food" data-name="にんにく" data-kcal="18" data-price="50">
+<img src="img/foods/garlic.png">
+<p>にんにく</p>
+</div>
+
+<div class="food" data-name="のり" data-kcal="5" data-price="30">
+<img src="img/foods/nori.png">
+<p>のり</p>
+</div>
+
+<div class="food" data-name="ライス" data-kcal="250" data-price="180">
+<img src="img/foods/rice.png">
+<p>ライス</p>
+</div>
+
+</section>
+
+<aside id="status">
+
+<div class="panel">
+
+<div class="text">
+カロリー
+</div>
+
+<div class="number">
+<span id="kcal">0</span> kcal
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="text">
+危険度
+</div>
+
+<div id="dangerFrame">
+
+<div id="dangerBar"></div>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<button id="orderBtn">
+注文
+</button>
+
+</div>
+
+</aside>
+
+</main>
+
+<footer>
+
+<div id="mainArrow">
+◀ メイン ▶
+</div>
+
+</footer>
+
+</div>
+
+<script src="js/foods.js"></script>
+<script src="js/menu.js"></script>
+
+</body>
+</html>
+
+/* css/menu.css */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+user-select:none;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+background:#141414;
+color:#fff;
+cursor:default;
+}
+
+body.dragging{
+cursor:grab;
+}
+
+#fade{
+position:fixed;
+inset:0;
+background:#000;
+opacity:0;
+pointer-events:none;
+z-index:9999;
+}
+
+#page{
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+}
+
+#top{
+height:90px;
+background:#1b1b1b;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 40px;
+border-bottom:2px solid #555;
+}
+
+#logo{
+font-size:34px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+#moneyArea{
+font-size:28px;
+font-weight:bold;
+}
+
+main{
+flex:1;
+display:grid;
+grid-template-columns:320px 1fr 300px;
+overflow:hidden;
+}
+
+#history{
+background:#202020;
+border-right:2px solid #555;
+display:flex;
+flex-direction:column;
+}
+
+#history .title{
+height:70px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+border-bottom:2px solid #555;
+}
+
+#historyBox{
+flex:1;
+padding:18px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.historyItem{
+height:44px;
+border:2px solid white;
+display:flex;
+align-items:center;
+padding:0 12px;
+font-size:20px;
+background:#2c2c2c;
+}
+
+.historyItem button{
+width:34px;
+height:34px;
+margin-right:12px;
+font-size:22px;
+border:none;
+background:none;
+color:white;
+cursor:pointer;
+}
+
+.historyItem button:hover{
+color:#ff4040;
+}
+
+#foods{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+grid-auto-rows:190px;
+gap:20px;
+overflow-y:auto;
+background:#181818;
+}
+
+.food{
+border:4px solid white;
+background:#2b2b2b;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+transition:.15s;
+cursor:pointer;
+}
+
+.food img{
+width:120px;
+height:120px;
+object-fit:contain;
+pointer-events:none;
+}
+
+.food p{
+margin-top:10px;
+font-size:22px;
+pointer-events:none;
+}
+
+.food.drag-hover{
+border:4px solid #ffff00;
+}
+
+.food.selected{
+border:4px solid #00ff66;
+}
+
+#status{
+background:#202020;
+border-left:2px solid #555;
+display:flex;
+flex-direction:column;
+padding:20px;
+gap:20px;
+}
+
+.panel{
+border:2px solid white;
+padding:16px;
+}
+
+.text{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.number{
+font-size:34px;
+font-weight:bold;
+}
+
+#dangerFrame{
+width:70px;
+height:350px;
+margin:20px auto 0;
+border:3px solid white;
+display:flex;
+align-items:flex-end;
+overflow:hidden;
+background:#111;
+}
+
+#dangerBar{
+width:100%;
+height:0%;
+background:linear-gradient(#00ff00,#ffee00,#ff0000);
+transition:height .4s ease;
+}
+
+#orderBtn{
+width:100%;
+height:70px;
+font-size:30px;
+background:white;
+border:none;
+cursor:pointer;
+transition:.2s;
+}
+
+#orderBtn:hover{
+transform:scale(1.03);
+background:#ffe600;
+}
+
+footer{
+height:90px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#1b1b1b;
+border-top:2px solid #555;
+}
+
+#mainArrow{
+font-size:34px;
+cursor:pointer;
+transition:.2s;
+}
+
+#mainArrow:hover{
+transform:scale(1.08);
+color:#ffe600;
+}
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#666;
+}
+
+::-webkit-scrollbar-track{
+background:#222;
+}
+
+// js/foods.js
+
+const FOODS=[
+
+{
+id:1,
+name:"とんこつ",
+kcal:260,
+price:350,
+img:"img/foods/tonkotsu.png"
+},
+
+{
+id:2,
+name:"しょうゆ",
+kcal:180,
+price:250,
+img:"img/foods/shoyu.png"
+},
+
+{
+id:3,
+name:"みそ",
+kcal:220,
+price:300,
+img:"img/foods/miso.png"
+},
+
+{
+id:4,
+name:"しお",
+kcal:160,
+price:250,
+img:"img/foods/shio.png"
+},
+
+{
+id:5,
+name:"麺",
+kcal:300,
+price:200,
+img:"img/foods/noodle.png"
+},
+
+{
+id:6,
+name:"チャーシュー",
+kcal:180,
+price:250,
+img:"img/foods/chashu.png"
+},
+
+{
+id:7,
+name:"ネギ",
+kcal:10,
+price:60,
+img:"img/foods/negi.png"
+},
+
+{
+id:8,
+name:"もやし",
+kcal:25,
+price:60,
+img:"img/foods/moyashi.png"
+},
+
+{
+id:9,
+name:"卵",
+kcal:90,
+price:120,
+img:"img/foods/egg.png"
+},
+
+{
+id:10,
+name:"メンマ",
+kcal:30,
+price:100,
+img:"img/foods/menma.png"
+},
+
+{
+id:11,
+name:"きくらげ",
+kcal:8,
+price:70,
+img:"img/foods/kikurage.png"
+},
+
+{
+id:12,
+name:"わかめ",
+kcal:15,
+price:80,
+img:"img/foods/wakame.png"
+},
+
+{
+id:13,
+name:"ごま",
+kcal:40,
+price:40,
+img:"img/foods/goma.png"
+},
+
+{
+id:14,
+name:"にんにく",
+kcal:18,
+price:50,
+img:"img/foods/garlic.png"
+},
+
+{
+id:15,
+name:"のり",
+kcal:5,
+price:30,
+img:"img/foods/nori.png"
+},
+
+{
+id:16,
+name:"ライス",
+kcal:250,
+price:180,
+img:"img/foods/rice.png"
+}
+
+];
+
+let order=[];
+
+let totalKcal=0;
+
+let totalPrice=0;
+
+let comingSoon=false;
+
+const strangeFoods=[
+
+"きゅうり",
+"梅",
+"鉄",
+"薬",
+"紙",
+"乾電池",
+"ビー玉",
+"レンガ",
+"石",
+"木材",
+"鉛筆",
+"プラスチック",
+"ガラス",
+"雑草",
+"ねじ",
+"ボルト",
+"コンクリート",
+"消しゴム",
+"輪ゴム",
+"ホッチキス",
+"氷砂糖",
+"チョーク",
+"炭",
+"砂",
+"葉っぱ",
+"段ボール",
+"アルミホイル",
+"磁石",
+"アルミ缶",
+"スプーン"
+
+];
+
+function resetGame(){
+
+order=[];
+
+totalKcal=0;
+
+totalPrice=0;
+
+comingSoon=false;
+
+localStorage.removeItem("ramenOrder");
+localStorage.removeItem("ramenPrice");
+localStorage.removeItem("ramenKcal");
+localStorage.removeItem("comingSoon");
+
+}
+
+function saveGame(){
+
+localStorage.setItem("ramenOrder",JSON.stringify(order));
+
+localStorage.setItem("ramenPrice",totalPrice);
+
+localStorage.setItem("ramenKcal",totalKcal);
+
+localStorage.setItem("comingSoon",comingSoon);
+
+}
+
+function loadGame(){
+
+const o=localStorage.getItem("ramenOrder");
+
+if(o){
+
+order=JSON.parse(o);
+
+}
+
+const p=localStorage.getItem("ramenPrice");
+
+if(p){
+
+totalPrice=parseInt(p);
+
+}
+
+const k=localStorage.getItem("ramenKcal");
+
+if(k){
+
+totalKcal=parseInt(k);
+
+}
+
+const c=localStorage.getItem("comingSoon");
+
+comingSoon=c==="true";
+
+}
+
+function randomFood(){
+
+return strangeFoods[Math.floor(Math.random()*strangeFoods.length)];
+
+}
+
+function bodyLevel(kcal){
+
+if(kcal<700){
+
+return "細身";
+
+}
+
+if(kcal<1200){
+
+return "普通";
+
+}
+
+return "デブ";
+
+}
+
+// js/menu.js
+
+loadGame();
+
+const foods=document.querySelectorAll(".food");
+const historyBox=document.getElementById("historyBox");
+const kcalText=document.getElementById("kcal");
+const priceText=document.getElementById("price");
+const dangerBar=document.getElementById("dangerBar");
+const orderBtn=document.getElementById("orderBtn");
+const mainArrow=document.getElementById("mainArrow");
+const fade=document.getElementById("fade");
+
+let dragging=false;
+
+updateUI();
+
+document.addEventListener("mousedown",()=>{
+
+dragging=true;
+document.body.classList.add("dragging");
+
+});
+
+document.addEventListener("mouseup",()=>{
+
+dragging=false;
+document.body.classList.remove("dragging");
+
+foods.forEach(food=>{
+
+food.classList.remove("drag-hover");
+
+});
+
+});
+
+foods.forEach(food=>{
+
+food.addEventListener("mouseenter",()=>{
+
+if(dragging){
+
+food.classList.add("drag-hover");
+
+}
+
+});
+
+food.addEventListener("mouseleave",()=>{
+
+food.classList.remove("drag-hover");
+
+});
+
+food.addEventListener("click",()=>{
+
+const data={
+
+name:food.dataset.name,
+kcal:Number(food.dataset.kcal),
+price:Number(food.dataset.price)
+
+};
+
+order.push(data);
+
+totalKcal+=data.kcal;
+
+totalPrice+=data.price;
+
+food.classList.add("selected");
+
+saveGame();
+
+updateUI();
+
+});
+
+});
+
+function updateUI(){
+
+kcalText.textContent=totalKcal;
+
+priceText.textContent=totalPrice;
+
+const percent=Math.min(totalKcal/18,100);
+
+dangerBar.style.height=percent+"%";
+
+dangerBar.animate([
+
+{transform:"translateY(0px)"},
+
+{transform:"translateY(-4px)"},
+
+{transform:"translateY(0px)"}
+
+],{
+
+duration:180,
+
+iterations:1
+
+});
+
+historyBox.innerHTML="";
+
+order.forEach((food,index)=>{
+
+const row=document.createElement("div");
+
+row.className="historyItem";
+
+const del=document.createElement("button");
+
+del.textContent="×";
+
+del.onclick=()=>{
+
+removeFood(index);
+
+};
+
+const text=document.createElement("span");
+
+text.textContent=food.name;
+
+if(food.name.length>10){
+
+text.style.fontSize="15px";
+
+}
+
+row.appendChild(del);
+
+row.appendChild(text);
+
+historyBox.appendChild(row);
+
+});
+
+}
+
+function removeFood(index){
+
+totalKcal-=order[index].kcal;
+
+totalPrice-=order[index].price;
+
+order.splice(index,1);
+
+saveGame();
+
+updateUI();
+
+}
+
+orderBtn.addEventListener("click",()=>{
+
+saveGame();
+
+fade.style.pointerEvents="auto";
+
+fade.animate([
+
+{opacity:0},
+
+{opacity:1}
+
+],{
+
+duration:1500,
+
+fill:"forwards"
+
+});
+
+setTimeout(()=>{
+
+location.href="result.html";
+
+},1500);
+
+});
+
+mainArrow.addEventListener("click",()=>{
+
+saveGame();
+
+fade.style.pointerEvents="auto";
+
+fade.animate([
+
+{opacity:0},
+
+{opacity:1}
+
+],{
+
+duration:1500,
+
+fill:"forwards"
+
+});
+
+setTimeout(()=>{
+
+location.href="menu2.html";
+
+},1500);
+
+});
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>COMING SOON</title>
+<link rel="stylesheet" href="css/menu2.css">
+</head>
+
+<body>
+
+<div id="fade"></div>
+
+<div id="page">
+
+<header>
+
+<div id="logo">
+ラーメン屋
+</div>
+
+<div id="money">
+約 <span id="price">？</span> 円
+</div>
+
+</header>
+
+<main>
+
+<aside id="left">
+
+<div class="title">
+注文履歴
+</div>
+
+<div id="history">
+
+</div>
+
+</aside>
+
+<section id="center">
+
+<div id="coming">
+
+COMING SOON
+
+</div>
+
+<div id="foods">
+
+<div class="food" data-name="とんこつ" data-kcal="260" data-price="350">
+<img src="img/foods/tonkotsu.png">
+<p>とんこつ</p>
+</div>
+
+<div class="food" data-name="しょうゆ" data-kcal="180" data-price="250">
+<img src="img/foods/shoyu.png">
+<p>しょうゆ</p>
+</div>
+
+<div class="food" data-name="みそ" data-kcal="220" data-price="300">
+<img src="img/foods/miso.png">
+<p>みそ</p>
+</div>
+
+<div class="food" data-name="しお" data-kcal="160" data-price="250">
+<img src="img/foods/shio.png">
+<p>しお</p>
+</div>
+
+<div class="food" data-name="麺" data-kcal="300" data-price="200">
+<img src="img/foods/noodle.png">
+<p>麺</p>
+</div>
+
+<div class="food" data-name="チャーシュー" data-kcal="180" data-price="250">
+<img src="img/foods/chashu.png">
+<p>チャーシュー</p>
+</div>
+
+<div class="food" data-name="ネギ" data-kcal="10" data-price="60">
+<img src="img/foods/negi.png">
+<p>ネギ</p>
+</div>
+
+<div class="food" data-name="もやし" data-kcal="25" data-price="60">
+<img src="img/foods/moyashi.png">
+<p>もやし</p>
+</div>
+
+<div class="food" data-name="卵" data-kcal="90" data-price="120">
+<img src="img/foods/egg.png">
+<p>卵</p>
+</div>
+
+<div class="food" data-name="メンマ" data-kcal="30" data-price="100">
+<img src="img/foods/menma.png">
+<p>メンマ</p>
+</div>
+
+<div class="food" data-name="きくらげ" data-kcal="8" data-price="70">
+<img src="img/foods/kikurage.png">
+<p>きくらげ</p>
+</div>
+
+<div class="food" data-name="わかめ" data-kcal="15" data-price="80">
+<img src="img/foods/wakame.png">
+<p>わかめ</p>
+</div>
+
+<div class="food" data-name="ごま" data-kcal="40" data-price="40">
+<img src="img/foods/goma.png">
+<p>ごま</p>
+</div>
+
+<div class="food" data-name="にんにく" data-kcal="18" data-price="50">
+<img src="img/foods/garlic.png">
+<p>にんにく</p>
+</div>
+
+<div class="food" data-name="のり" data-kcal="5" data-price="30">
+<img src="img/foods/nori.png">
+<p>のり</p>
+</div>
+
+<div class="food" data-name="ライス" data-kcal="250" data-price="180">
+<img src="img/foods/rice.png">
+<p>ライス</p>
+</div>
+
+</div>
+
+</section>
+
+<aside id="right">
+
+<div class="panel">
+
+<div class="text">
+
+カロリー
+
+</div>
+
+<div class="number">
+
+<span id="kcal">？</span> kcal
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="text">
+
+危険度
+
+</div>
+
+<div id="dangerFrame">
+
+<div id="dangerBar"></div>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<button id="orderBtn">
+
+注文
+
+</button>
+
+</div>
+
+</aside>
+
+</main>
+
+<footer>
+
+<div id="back">
+
+◀ メイン２ ▶
+
+</div>
+
+</footer>
+
+</div>
+
+<script src="js/foods.js"></script>
+<script src="js/menu2.js"></script>
+
+</body>
+</html>
+
+/* css/menu2.css */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+user-select:none;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+background:#151515;
+color:#fff;
+cursor:default;
+}
+
+body.dragging{
+cursor:grab;
+}
+
+#fade{
+position:fixed;
+inset:0;
+background:#000;
+opacity:0;
+pointer-events:none;
+z-index:9999;
+}
+
+#page{
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+}
+
+header{
+height:90px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 40px;
+background:#1d1d1d;
+border-bottom:2px solid #555;
+}
+
+#logo{
+font-size:34px;
+font-weight:bold;
+}
+
+#money{
+font-size:30px;
+font-weight:bold;
+}
+
+main{
+flex:1;
+display:grid;
+grid-template-columns:320px 1fr 300px;
+}
+
+#left{
+background:#202020;
+border-right:2px solid #555;
+display:flex;
+flex-direction:column;
+}
+
+.title{
+height:70px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+border-bottom:2px solid #555;
+}
+
+#history{
+flex:1;
+padding:18px;
+display:flex;
+flex-direction:column;
+gap:12px;
+overflow-y:auto;
+}
+
+.historyItem{
+height:46px;
+border:2px solid white;
+display:flex;
+align-items:center;
+padding:0 12px;
+background:#2d2d2d;
+font-size:20px;
+}
+
+.historyItem button{
+width:34px;
+height:34px;
+margin-right:12px;
+background:none;
+border:none;
+color:#fff;
+font-size:22px;
+pointer-events:none;
+}
+
+#center{
+display:flex;
+flex-direction:column;
+background:#181818;
+}
+
+#coming{
+height:90px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:44px;
+font-weight:bold;
+letter-spacing:4px;
+border-bottom:2px solid #555;
+cursor:pointer;
+transition:.2s;
+}
+
+#coming:hover{
+color:#ffe600;
+transform:scale(1.02);
+}
+
+#foods{
+flex:1;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+grid-auto-rows:190px;
+gap:20px;
+overflow-y:auto;
+}
+
+.food{
+border:4px solid white;
+background:#2b2b2b;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:.15s;
+}
+
+.food img{
+width:120px;
+height:120px;
+object-fit:contain;
+pointer-events:none;
+}
+
+.food p{
+margin-top:10px;
+font-size:22px;
+pointer-events:none;
+}
+
+.food.drag-hover{
+border:4px solid #ffff00;
+}
+
+.food.selected{
+border:4px solid #00ff66;
+}
+
+#right{
+background:#202020;
+border-left:2px solid #555;
+display:flex;
+flex-direction:column;
+padding:20px;
+gap:20px;
+}
+
+.panel{
+border:2px solid white;
+padding:16px;
+}
+
+.text{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.number{
+font-size:34px;
+font-weight:bold;
+}
+
+#dangerFrame{
+width:70px;
+height:350px;
+margin:20px auto 0;
+border:3px solid white;
+display:flex;
+align-items:flex-end;
+background:#111;
+overflow:hidden;
+}
+
+#dangerBar{
+width:100%;
+height:0%;
+background:linear-gradient(#00ff00,#ffee00,#ff0000);
+}
+
+#orderBtn{
+width:100%;
+height:70px;
+font-size:30px;
+cursor:pointer;
+border:none;
+background:white;
+transition:.2s;
+}
+
+#orderBtn:hover{
+background:#ffe600;
+transform:scale(1.03);
+}
+
+footer{
+height:90px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#1d1d1d;
+border-top:2px solid #555;
+}
+
+#back{
+font-size:34px;
+cursor:pointer;
+transition:.2s;
+}
+
+#back:hover{
+transform:scale(1.08);
+color:#ffe600;
+}
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#666;
+}
+
+::-webkit-scrollbar-track{
+background:#222;
+
+// js/menu2.js
+
+loadGame();
+
+const foods=document.querySelectorAll(".food");
+const history=document.getElementById("history");
+const kcal=document.getElementById("kcal");
+const price=document.getElementById("price");
+const dangerBar=document.getElementById("dangerBar");
+const coming=document.getElementById("coming");
+const orderBtn=document.getElementById("orderBtn");
+const back=document.getElementById("back");
+const fade=document.getElementById("fade");
+
+let dragging=false;
+let randomBar=null;
+
+updateHistory();
+
+document.addEventListener("mousedown",()=>{
+
+dragging=true;
+document.body.classList.add("dragging");
+
+});
+
+document.addEventListener("mouseup",()=>{
+
+dragging=false;
+document.body.classList.remove("dragging");
+
+foods.forEach(food=>{
+
+food.classList.remove("drag-hover");
+
+});
+
+});
+
+foods.forEach(food=>{
+
+food.addEventListener("mouseenter",()=>{
+
+if(dragging){
+
+food.classList.add("drag-hover");
+
+}
+
+});
+
+food.addEventListener("mouseleave",()=>{
+
+food.classList.remove("drag-hover");
+
+});
+
+food.addEventListener("click",()=>{
+
+const data={
+
+name:food.dataset.name,
+kcal:Number(food.dataset.kcal),
+price:Number(food.dataset.price)
+
+};
+
+order.push(data);
+
+totalKcal+=data.kcal;
+
+totalPrice+=data.price;
+
+food.classList.add("selected");
+
+saveGame();
+
+updateHistory();
+
+});
+
+});
+
+coming.addEventListener("click",()=>{
+
+comingSoon=true;
+
+saveGame();
+
+kcal.textContent="?";
+
+price.textContent="?";
+
+history.innerHTML="";
+
+const row=document.createElement("div");
+
+row.className="historyItem";
+
+row.innerHTML="<button>×</button><span>？</span>";
+
+history.appendChild(row);
+
+if(randomBar){
+
+clearInterval(randomBar);
+
+}
+
+randomBar=setInterval(()=>{
+
+dangerBar.style.height=(20+Math.random()*80)+"%";
+
+},120);
+
+});
+
+function updateHistory(){
+
+history.innerHTML="";
+
+order.forEach(food=>{
+
+const row=document.createElement("div");
+
+row.className="historyItem";
+
+const x=document.createElement("button");
+
+x.textContent="×";
+
+const name=document.createElement("span");
+
+name.textContent=food.name;
+
+row.appendChild(x);
+
+row.appendChild(name);
+
+history.appendChild(row);
+
+});
+
+if(!comingSoon){
+
+kcal.textContent=totalKcal;
+
+price.textContent=totalPrice;
+
+dangerBar.style.height=Math.min(totalKcal/18,100)+"%";
+
+}
+
+}
+
+orderBtn.addEventListener("click",()=>{
+
+saveGame();
+
+fade.animate([
+
+{opacity:0},
+
+{opacity:1}
+
+],{
+
+duration:1500,
+
+fill:"forwards"
+
+});
+
+setTimeout(()=>{
+
+location.href="result.html";
+
+},1500);
+
+});
+
+back.addEventListener("click",()=>{
+
+fade.animate([
+
+{opacity:0},
+
+{opacity:1}
+
+],{
+
+duration:1500,
+
+fill:"forwards"
+
+});
+
+setTimeout(()=>{
+
+location.href="menu.html";
+
+},1500);
+
+});
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>結果</title>
+<link rel="stylesheet" href="css/result.css">
+</head>
+
+<body>
+
+<div id="page">
+
+<header>
+
+<div id="logo">
+ラーメン屋
+</div>
+
+</header>
+
+<main>
+
+<section id="result">
+
+<div id="judge">
+
+<div class="title">
+診断結果
+</div>
+
+<div id="bodyType">
+デブ
+</div>
+
+<div id="kcalArea">
+
+<span id="resultKcal">
+
+0
+
+</span>
+
+kcal
+
+</div>
+
+<div id="priceArea">
+
+約
+
+<span id="resultPrice">
+
+0
+
+</span>
+
+円
+
+</div>
+
+</section>
+
+<section id="receipt">
+
+<div id="paper">
+
+<h2>
+
+【 ラーメン屋 】
+
+</h2>
+
+<div id="receiptFoods">
+
+</div>
+
+<hr>
+
+<div class="line">
+
+合計カロリー
+
+<span id="receiptKcal">
+
+0 kcal
+
+</span>
+
+</div>
+
+<div class="line">
+
+合計金額
+
+<span id="receiptPrice">
+
+0 円
+
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<button id="restart">
+
+最初から
+
+</button>
+
+</footer>
+
+<script src="js/foods.js"></script>
+<script src="js/result.js"></script>
+
+</body>
+</html>
+
+/* css/result.css */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+user-select:none;
+}
+
+html,body{
+width:100%;
+height:100%;
+background:#171717;
+color:white;
+overflow:hidden;
+}
+
+#page{
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+}
+
+header{
+height:90px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#1e1e1e;
+border-bottom:2px solid #555;
+}
+
+#logo{
+font-size:36px;
+font-weight:bold;
+letter-spacing:3px;
+}
+
+main{
+flex:1;
+display:grid;
+grid-template-columns:1fr 500px;
+gap:40px;
+padding:40px;
+}
+
+#result{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+border:3px solid white;
+background:#202020;
+}
+
+.title{
+font-size:42px;
+margin-bottom:40px;
+}
+
+#bodyType{
+font-size:90px;
+font-weight:bold;
+margin-bottom:40px;
+color:#ffe600;
+text-shadow:0 0 20px rgba(255,255,0,.4);
+}
+
+#kcalArea{
+font-size:42px;
+margin-bottom:30px;
+}
+
+#priceArea{
+font-size:38px;
+}
+
+#receipt{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+#paper{
+width:100%;
+height:100%;
+background:#f5f1e7;
+color:black;
+padding:40px;
+overflow-y:auto;
+}
+
+#paper h2{
+text-align:center;
+font-size:36px;
+margin-bottom:40px;
+}
+
+#receiptFoods{
+display:flex;
+flex-direction:column;
+gap:12px;
+font-size:28px;
+margin-bottom:40px;
+}
+
+.foodLine{
+display:flex;
+justify-content:space-between;
+border-bottom:1px dashed #888;
+padding-bottom:8px;
+}
+
+.line{
+display:flex;
+justify-content:space-between;
+font-size:28px;
+margin-top:20px;
+}
+
+hr{
+margin:30px 0;
+border:none;
+border-top:2px dashed #777;
+}
+
+footer{
+height:110px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#1e1e1e;
+border-top:2px solid #555;
+}
+
+#restart{
+width:260px;
+height:70px;
+font-size:30px;
+border:none;
+cursor:pointer;
+transition:.2s;
+background:white;
+}
+
+#restart:hover{
+background:#ffe600;
+transform:scale(1.05);
+}
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#666;
+}
+
+::-webkit-scrollbar-track{
+background:#ddd;
+}
+
+// js/result.js
+
+loadGame();
+
+const bodyType=document.getElementById("bodyType");
+const resultKcal=document.getElementById("resultKcal");
+const resultPrice=document.getElementById("resultPrice");
+const receiptFoods=document.getElementById("receiptFoods");
+const receiptKcal=document.getElementById("receiptKcal");
+const receiptPrice=document.getElementById("receiptPrice");
+const restart=document.getElementById("restart");
+
+let finalFoods=[...order];
+let finalKcal=totalKcal;
+let finalPrice=totalPrice;
+
+if(comingSoon){
+
+const randomCount=Math.floor(Math.random()*4)+1;
+
+for(let i=0;i<randomCount;i++){
+
+finalFoods.unshift({
+
+name:randomFood()
+
+});
+
+}
+
+finalKcal=Math.floor(Math.random()*2200)+300;
+
+finalPrice=Math.floor(Math.random()*4500)+300;
+
+}
+
+resultKcal.textContent=finalKcal;
+resultPrice.textContent=finalPrice;
+
+receiptKcal.textContent=finalKcal+" kcal";
+receiptPrice.textContent=finalPrice+" 円";
+
+bodyType.textContent=bodyLevel(finalKcal);
+
+receiptFoods.innerHTML="";
+
+finalFoods.forEach(food=>{
+
+const row=document.createElement("div");
+
+row.className="foodLine";
+
+const left=document.createElement("span");
+
+left.textContent=food.name;
+
+const right=document.createElement("span");
+
+if(food.kcal){
+
+right.textContent=food.kcal+" kcal";
+
+}else{
+
+right.textContent="?";
+
+}
+
+row.appendChild(left);
+
+row.appendChild(right);
+
+receiptFoods.appendChild(row);
+
+});
+
+if(comingSoon){
+
+const note=document.createElement("div");
+
+note.style.marginTop="30px";
+note.style.fontSize="20px";
+note.style.color="red";
+note.style.textAlign="center";
+
+note.textContent="COMING SOONの影響で結果が変化しました";
+
+receiptFoods.prepend(note);
+
+}
+
+restart.addEventListener("click",()=>{
+
+resetGame();
+
+location.href="index.html";
+
+});
+
